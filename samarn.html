@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Draw</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#10131c;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    text-align:center;
+}
+
+h1{
+    margin-bottom:30px;
+}
+
+#result{
+    font-size:40px;
+    margin:30px;
+    color:#FFD700;
+    min-height:60px;
+}
+
+#drawBtn{
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    border:none;
+    font-size:35px;
+    font-weight:bold;
+    cursor:pointer;
+    background:#2196F3;
+    color:white;
+    transition:.2s;
+}
+
+#drawBtn:hover{
+    transform:scale(1.05);
+}
+
+.bottom{
+    position:fixed;
+    bottom:20px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.smallBtn{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:none;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* Popup */
+
+.popup{
+    display:none;
+    position:fixed;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    background:#1b2333;
+    width:350px;
+    padding:20px;
+    border-radius:15px;
+}
+
+.popup h2{
+    margin-bottom:15px;
+}
+
+.popup input{
+    width:100%;
+    padding:10px;
+}
+
+.popup button{
+    margin-top:10px;
+    padding:10px;
+}
+
+.close{
+    float:right;
+    cursor:pointer;
+}
+
+ul{
+    margin-top:10px;
+    text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎲 Lucky Draw</h1>
+
+<div id="result">กดเพื่อจับฉลาก</div>
+
+<button id="drawBtn" onclick="draw()">
+กดจับ
+</button>
+
+</div>
+
+<div class="bottom">
+
+<button class="smallBtn" onclick="openAdd()">
+➕
+</button>
+
+<button class="smallBtn" onclick="openHistory()">
+📜
+</button>
+
+</div>
+
+<!-- เพิ่มสลาก -->
+
+<div class="popup" id="addPopup">
+
+<span class="close" onclick="closePopup()">✖</span>
+
+<h2>เพิ่มสลาก</h2>
+
+<input id="name">
+
+<button onclick="addItem()">เพิ่ม</button>
+
+</div>
+
+<!-- ประวัติ -->
+
+<div class="popup" id="historyPopup">
+
+<span class="close" onclick="closePopup()">✖</span>
+
+<h2>ประวัติ</h2>
+
+<ul id="history"></ul>
+
+<button onclick="undo()">ย้อนกลับล่าสุด</button>
+
+</div>
+
+<script>
+
+let items=[];
+
+let history=[];
+
+function openAdd(){
+
+closePopup();
+
+document.getElementById("addPopup").style.display="block";
+
+}
+
+function openHistory(){
+
+closePopup();
+
+document.getElementById("historyPopup").style.display="block";
+
+renderHistory();
+
+}
+
+function closePopup(){
+
+document.getElementById("addPopup").style.display="none";
+
+document.getElementById("historyPopup").style.display="none";
+
+}
+
+function addItem(){
+
+let name=document.getElementById("name").value;
+
+if(name=="") return;
+
+items.push(name);
+
+document.getElementById("name").value="";
+
+alert("เพิ่มแล้ว");
+
+}
+
+function draw(){
+
+if(items.length==0){
+
+alert("ไม่มีสลาก");
+
+return;
+
+}
+
+let random=Math.floor(Math.random()*items.length);
+
+let winner=items.splice(random,1)[0];
+
+document.getElementById("result").innerHTML="🎉 "+winner;
+
+history.push(winner);
+
+}
+
+function renderHistory(){
+
+let ul=document.getElementById("history");
+
+ul.innerHTML="";
+
+history.forEach((h,i)=>{
+
+ul.innerHTML+="<li>"+(i+1)+". "+h+"</li>";
+
+});
+
+}
+
+function undo(){
+
+if(history.length==0)return;
+
+let last=history.pop();
+
+items.push(last);
+
+renderHistory();
+
+}
+
+</script>
+
+</body>
+</html>
